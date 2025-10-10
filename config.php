@@ -1,5 +1,5 @@
 <?php
-$host = "localhost";   // MySQL server manzili
+$host = "MySQL-5.7";   // MySQL server manzili
 $dbname = "mohirdev"; // Baza nomi
 $username = "root";    // MySQL foydalanuvchi nomi
 $password = "";        // MySQL parol (bo‘sh bo‘lishi mumkin)
