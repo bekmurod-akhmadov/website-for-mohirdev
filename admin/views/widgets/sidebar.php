@@ -45,9 +45,9 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="?acontroller=news_index" class="nav-link active">
+                            <a href="?acontroller=category_index" class="nav-link active">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Yangilik kategoriyalari</p>
+                                <p>Yangilik Kategoriyalari</p>
                             </a>
                         </li>
                     </ul>
@@ -58,6 +58,7 @@
                         <p>Menular</p>
                     </a>
                 </li>
+
             </ul>
             <!--end::Sidebar Menu-->
         </nav>

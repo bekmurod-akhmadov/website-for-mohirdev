@@ -72,9 +72,29 @@ function getMenuById($id){
             where id = :id";
     $pre = $pdo->prepare($sql);
     $pre->bindParam(':id' , $id, PDO::PARAM_INT);
-    $pre->execute();
 
-    return $pre->fetch(PDO::FETCH_ASSOC);
+    try {
+        $pre->execute();
+        return $pre->fetch(PDO::FETCH_ASSOC);
+
+    } catch (PDOException $e) {
+        die("Xatolik: " . $e->getMessage());
+    }
+}
+
+function deleteMenu($id){
+    global $pdo;
+    $sql = "DELETE FROM menu
+            where id = :id";
+    $pre = $pdo->prepare($sql);
+    $pre->bindParam(':id' , $id, PDO::PARAM_INT);
+    try {
+        return $pre->execute();
+
+    } catch (PDOException $e) {
+        die("Xatolik: " . $e->getMessage());
+    }
+
 }
 
 
