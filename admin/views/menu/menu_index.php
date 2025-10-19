@@ -66,7 +66,7 @@
                                                 <a href="?acontroller=menu_update&id=<?=$menu['id']?>" class="btn btn-success">
                                                     <i class="fas fa-pencil"></i>
                                                 </a>
-                                                <a href="?acontroller=menu_delete&id=<?=$menu['id']?>" class="btn btn-danger delete_btn" data-id="<?=$menu['id']?>">
+                                                <a data-action="menu_delete" href="?acontroller=menu_delete&id=<?=$menu['id']?>" class="btn btn-danger delete_btn" data-id="<?=$menu['id']?>">
                                                     <i class="fas fa-trash"></i>
                                                 </a>
                                             </td>

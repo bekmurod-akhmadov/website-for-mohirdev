@@ -12,15 +12,22 @@ function dd($arr,$die = false){
 }
 
 function getImage($table_name, $id, $filename) {
+
     if (empty($filename)) {
         return 'assets/images/default.jpg';
     }
 
-    // uplodas/news/3/news3.jpg
-    $imagePath = "uploads/{$table_name}/{$id}/{$filename}";
-    if (file_exists($imagePath)) {
-        return $imagePath;
+    $filePath = $_SERVER['DOCUMENT_ROOT'] . "/uploads/{$table_name}/{$id}/{$filename}";
+    if (file_exists($filePath)) {
+        return "/uploads/{$table_name}/{$id}/{$filename}";
     }
 
     return 'assets/images/default.jpg';
+}
+
+function isCorrectId(){
+    if (!isset($_GET['id']) || empty($_GET['id'])){
+        return false;
+    }
+    return $_GET['id'];
 }
