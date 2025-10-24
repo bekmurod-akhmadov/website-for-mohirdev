@@ -95,26 +95,28 @@ function getCategories() {
 }
 
 
-function newsCreate($title ,$description ,$category_id, $body, $status){
+function newsCreate($title ,$description ,$category_id, $body, $status,$image){
     global $pdo;
-    $sql = "INSERT INTO `news` (`title` , `description` , `category_id` , `body`, `status`) 
-            VALUES (:title,:description, :category_id, :body ,:status)";
+    $sql = "INSERT INTO `news` (`title` , `description` , `category_id` , `body`, `status`, `image`) 
+            VALUES (:title,:description, :category_id, :body ,:status,:image)";
     $pre = $pdo->prepare($sql);
 
     $pre->bindParam(":title" , $title , PDO::PARAM_STR);
+    $pre->bindParam(":image" , $image , PDO::PARAM_STR);
     $pre->bindParam(":description" , $description , PDO::PARAM_STR);
     $pre->bindParam(":body" , $body , PDO::PARAM_STR);
     $pre->bindParam(":category_id" , $category_id , PDO::PARAM_INT);
     $pre->bindParam(":status" , $status , PDO::PARAM_INT);
     try {
-        return $pre->execute();
+        $pre->execute();
+        return $pdo->lastInsertId();
 
     }catch (PDOException $e){
         dd($e->getMessage());
     }
 }
 
-function newsUpdate($id, $title, $description, $category_id, $body, $status) {
+function newsUpdate($id, $title, $description, $category_id, $body, $status,$image) {
     global $pdo;
 
     $sql = "UPDATE `news` SET 
@@ -122,12 +124,14 @@ function newsUpdate($id, $title, $description, $category_id, $body, $status) {
                 `description` = :description, 
                 `category_id` = :category_id, 
                 `body` = :body, 
-                `status` = :status 
+                `status` = :status, 
+                `image` = :image 
             WHERE `id` = :id";
 
     $pre = $pdo->prepare($sql);
 
     $pre->bindParam(":title", $title, PDO::PARAM_STR);
+    $pre->bindParam(":image", $image, PDO::PARAM_STR);
     $pre->bindParam(":description", $description, PDO::PARAM_STR);
     $pre->bindParam(":body", $body, PDO::PARAM_STR);
     $pre->bindParam(":category_id", $category_id, PDO::PARAM_INT);

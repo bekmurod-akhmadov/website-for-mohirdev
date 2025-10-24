@@ -1,3 +1,8 @@
+<?php
+if(isset($newsItem) && !empty($newsItem)){
+    $image = getImage('news' , $newsItem['id'] , $newsItem['image']);
+}
+?>
 <?php require_once __DIR__ . '/../widgets/header.php'?>
     <!--begin::Sidebar-->
 <?php require_once __DIR__ . '/../widgets/sidebar.php'?>
@@ -66,8 +71,16 @@
                                     <textarea required name="body" id="" cols="30" rows="10" class="form-control"><?=isset($newsItem) && !empty($newsItem['body']) ? trim($newsItem['body']) : '' ?></textarea>
                                 </div>
                                 <div class="mb-3">
-                                    <label  class="form-label">Rasmi</label>
-                                    <input id="imageInput" name="image" type="file" class="form-control" accept="image/jpeg, image/png">
+                                    <div class="row">
+                                        <div class="col-lg-<?=!empty($newsItem) ? '6' : '12'?>">
+                                            <label  class="form-label">Rasmi</label>
+                                            <input id="imageInput" name="image" type="file" class="form-control" accept="image/jpeg, image/png">
+                                        </div>
+                                        <div class="col-lg-<?=!empty($newsItem) ? '6' : '12'?>">
+                                            <img style="width: 70px;height: 70px;object-fit: cover" src="<?=$image?>" alt="">
+                                        </div>
+                                    </div>
+
                                 </div>
                                 <div class="mb-3">
                                     <label  class="form-label">Status</label>
